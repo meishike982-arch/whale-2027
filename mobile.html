@@ -19,7 +19,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080f20}
 (async()=>{
  const frame=document.getElementById('app'),status=document.getElementById('status');
  try{
-  await new Promise((resolve,reject)=>{
+  if(frame.contentDocument?.readyState!=='complete')await new Promise((resolve,reject)=>{
    frame.addEventListener('load',resolve,{once:true});
    frame.addEventListener('error',reject,{once:true});
   });
