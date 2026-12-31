@@ -1,0 +1,41 @@
+/* Mobile usability refinements — keeps the original whale/fireworks scene intact. */
+html,body{min-height:100%;-webkit-text-size-adjust:100%}
+@supports(height:100dvh){html,body{height:100dvh}}
+button,a,input,textarea{touch-action:manipulation}
+button{min-height:44px}
+dialog{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 20px)}
+#seek{height:44px;min-height:44px;touch-action:pan-x}
+#seek::-webkit-slider-thumb{width:16px;height:16px;margin-top:-6.5px}
+#seek::-moz-range-thumb{width:16px;height:16px}
+@media(max-width:700px){
+:root{--pad:max(14px,env(safe-area-inset-left));--safeT:max(12px,env(safe-area-inset-top));--safeB:max(14px,env(safe-area-inset-bottom))}
+header{left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));gap:8px}
+.topTools{gap:6px}.topBtn{min-height:44px;height:44px;padding:0 10px}.topBtn.iconOnly{width:44px}
+#soundName{max-width:min(23vw,7em)}
+#welcome{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+#welcome .actions{max-width:calc(100vw - 28px);flex-wrap:wrap;justify-content:center}
+.primary,.secondary{min-height:48px}
+.hud{bottom:calc(var(--safeB) + 4px);width:calc(100vw - 20px);max-width:780px;gap:2px;padding:4px 5px}
+.hud button{min-width:44px;min-height:44px;padding:0 9px}.hud time{font-size:11px;white-space:nowrap}
+#toast{bottom:calc(var(--safeB) + 68px);max-width:calc(100vw - 28px)}
+#hint{padding-left:12px;padding-right:12px}
+#resetRig{bottom:calc(78px + var(--safeB));min-height:44px}
+}
+@media(max-width:390px){
+.brand b{font-size:19px}.brand svg{width:21px;height:21px}
+.topBtn{padding:0 8px;font-size:12px}#soundName{max-width:5.5em}
+#welcome h1{font-size:clamp(35px,11.5vw,48px);white-space:normal;text-align:center}
+#welcome .actions{gap:8px}#welcome .actions button{padding:0 13px;font-size:14px}
+dialog{width:calc(100vw - 24px);padding:20px 17px;border-radius:20px}
+h2{font-size:29px}.field input,#helper textarea{font-size:16px}
+dialog .actions{gap:8px;flex-wrap:wrap}dialog .actions button{min-width:0;min-height:46px}
+}
+@media(max-height:520px) and (orientation:landscape){
+:root{--safeT:max(7px,env(safe-area-inset-top));--safeB:max(7px,env(safe-area-inset-bottom))}
+header{top:var(--safeT)}#welcome{max-height:calc(100dvh - 80px);overflow:visible}
+#welcome h1{font-size:min(6.2vw,10vh);margin:.08em 0 .2em}
+#welcome .actions{gap:8px}.primary,.secondary{height:42px;min-height:42px}
+.hud{bottom:var(--safeB)}dialog{max-height:calc(100dvh - 16px);padding:16px 20px}
+h2{font-size:26px;margin-bottom:12px}.field{margin-bottom:12px}
+.field input{padding:9px 12px}dialog .actions{margin-top:14px}
+}
