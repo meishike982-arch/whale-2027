@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070d1b">
+<title>一起跨年 · 手机版</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080f20}
+#app{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;background:#080f20}
+#status{position:fixed;z-index:5;inset:auto 12px 12px;padding:8px 12px;border-radius:12px;background:#09152be8;color:#fff;font:13px system-ui;text-align:center;pointer-events:none}
+</style>
+</head>
+<body>
+<iframe id="app" src="./index.html" title="鲸过零点跨年网页" allow="fullscreen; autoplay" allowfullscreen></iframe>
+<div id="status">正在加载手机适配…</div>
+<script>
+(async()=>{
+ const frame=document.getElementById('app'),status=document.getElementById('status');
+ try{
+  await new Promise((resolve,reject)=>{
+   frame.addEventListener('load',resolve,{once:true});
+   frame.addEventListener('error',reject,{once:true});
+  });
+  const css=await fetch('./mobile.css',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('样式文件加载失败');return r.text()});
+  const doc=frame.contentDocument;
+  const style=doc.createElement('style');style.id='mobile-override';style.textContent=css;doc.head.appendChild(style);
+  const meta=doc.querySelector('meta[name="viewport"]');
+  if(meta)meta.content='width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover';
+  status.remove();
+  new ResizeObserver(()=>{frame.style.height='100dvh';frame.style.width='100vw'}).observe(document.documentElement);
+ }catch(e){status.textContent='手机适配加载失败，请刷新页面或直接打开 index.html';console.error(e)}
+})();
+</script>
+</body>
+</html>
